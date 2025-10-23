@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sentiment Analysis Results - Real-Time Brand Pulse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Inter:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(203, 48, 227, 0.2);
+      box-shadow: 0 0 20px rgba(203, 48, 227, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .glass:hover {
+      box-shadow: 0 0 30px rgba(203, 48, 227, 0.3);
+      border-color: rgba(203, 48, 227, 0.4);
+    }
+
+    .neon-title {
+      font-family: 'Poppins', sans-serif;
+      color: #cb30e3;
+      text-shadow: 0 0 8px rgba(203, 48, 227, 0.5);
+    }
+
+    .back-button {
+      font-family: 'Nunito', sans-serif;
+      background: #cb30e3;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      text-align: center;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #8f30e3;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#1a102c] via-[#1e1333] to-[#1a102c] min-h-screen flex items-center justify-center px-4 text-white">
+
+  <div class="glass rounded-3xl p-10 max-w-xl w-full fade-in-up">
+    <h1 class="text-4xl font-bold text-center neon-title mb-8 tracking-wide">
+      Sentiment Analysis Results for {{ brand_name | capitalize }}
+    </h1>
+
+    <div class="text-center mb-6">
+      <a href="/" class="back-button">← Back to Brand Selection</a>
+    </div>
+
+    <div class="space-y-6">
+      <div class="result-card">
+        <h2 class="text-2xl font-semibold text-white">Output Published in Power BI</h2>
+        <p class="text-white mt-4">The sentiment analysis results have been successfully published to Power BI. You can view the visualizations there.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
